@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Model Comparison Results}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Accuracy & Precision & Recall & F1 & Roc Auc & Pr Auc \\
+\midrule
+xgboost & 0.9997 & 0.9242 & 0.8133 & 0.8652 & 0.9960 & 0.9179 \\
+random_forest & 0.9995 & 0.9804 & 0.6667 & 0.7937 & 0.9838 & 0.8861 \\
+logistic_regression & 0.6436 & 0.0036 & 0.9867 & 0.0072 & 0.9712 & 0.0980 \\
+lightgbm & 0.9995 & 0.7901 & 0.8533 & 0.8205 & 0.9929 & 0.9014 \\
+\bottomrule
+\end{tabular}
+\label{tab:model_comparison}
+\end{table}

@@ -1,0 +1,14 @@
+{
+  "model_name": "paysim_lightgbm_14_features",
+  "model_path": "data/models_paysim/paysim_lightgbm_1.0.0.joblib",
+  "importance_type": "feature_importances_",
+  "original_feature_count": 14,
+  "nonzero_feature_count": 12,
+  "threshold": 0.7,
+  "selected_feature_count": 2,
+  "selected_cumulative_importance": 0.7004251010771767,
+  "selected_features": [
+    "balance_diff_orig",
+    "amount"
+  ]
+}

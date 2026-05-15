@@ -1,0 +1,204 @@
+{
+  "title": "PaySim Model Comparison Report",
+  "dataset": "paysim",
+  "generated_at": "2026-05-11T11:32:43.059602",
+  "methodology": {
+    "source_file": "data/raw/paysim dataset.csv",
+    "transaction_filter": [
+      "CASH_OUT",
+      "TRANSFER"
+    ],
+    "split_strategy": "chronological 60/20/20 after filtering",
+    "training_balance_strategy": "undersampled legitimate transactions to 20:1 negative-to-positive ratio; validation/test kept natural",
+    "feature_count": 14,
+    "feature_names": [
+      "step",
+      "type_encoded",
+      "amount",
+      "oldbalanceorg",
+      "newbalanceorig",
+      "oldbalancedest",
+      "newbalancedest",
+      "balance_diff_orig",
+      "balance_diff_dest",
+      "error_balance_orig",
+      "error_balance_dest",
+      "hour_of_day",
+      "day",
+      "amount_to_balance_orig"
+    ]
+  },
+  "dataset_stats": {
+    "filtered_rows": 2770409,
+    "train_full_rows": 1671657,
+    "train_sampled_rows": 67011,
+    "validation_rows": 555761,
+    "test_rows": 542991,
+    "test_fraud_cases": 4254,
+    "test_fraud_rate": 0.00783438399531484
+  },
+  "n_models": 4,
+  "models": [
+    {
+      "name": "logistic_regression",
+      "type": "LogisticRegression",
+      "metrics": {
+        "accuracy": 0.9799886185958884,
+        "precision": 0.258368659552697,
+        "recall": 0.8309826046074283,
+        "f1": 0.3941793041926851,
+        "roc_auc": 0.9788254725210311,
+        "pr_auc": 0.7135415111255444,
+        "confusion_matrix": [
+          [
+            528590,
+            10147
+          ],
+          [
+            719,
+            3535
+          ]
+        ],
+        "threshold": 0.5,
+        "false_positive_rate": 0.018834793229349386,
+        "false_negative_rate": 0.16901739539257168
+      },
+      "latency": {
+        "count": 100,
+        "mean_ms": 0.022958809859119356,
+        "std_ms": 0.0052965066983070375,
+        "min_ms": 0.021457999537233263,
+        "max_ms": 0.07187500159488991,
+        "p50_ms": 0.022000000171829015,
+        "p90_ms": 0.023379102640319616,
+        "p95_ms": 0.024333049805136397,
+        "p99_ms": 0.038999079915811474
+      },
+      "training_seconds": 0.3077053749948391,
+      "model_path": "data/models_paysim/paysim_logistic_regression_1.0.0.joblib"
+    },
+    {
+      "name": "random_forest",
+      "type": "RandomForestClassifier",
+      "metrics": {
+        "accuracy": 0.9940072671554409,
+        "precision": 0.5711642470822659,
+        "recall": 0.9433474377056887,
+        "f1": 0.7115248226950355,
+        "roc_auc": 0.9987644636018252,
+        "pr_auc": 0.9433348578694333,
+        "confusion_matrix": [
+          [
+            535724,
+            3013
+          ],
+          [
+            241,
+            4013
+          ]
+        ],
+        "threshold": 0.5,
+        "false_positive_rate": 0.005592710357744131,
+        "false_negative_rate": 0.05665256229431124
+      },
+      "latency": {
+        "count": 100,
+        "mean_ms": 14.447740020259516,
+        "std_ms": 1.261112850350453,
+        "min_ms": 12.97845799854258,
+        "max_ms": 21.795417000248563,
+        "p50_ms": 14.189457997417776,
+        "p90_ms": 14.796737805590965,
+        "p95_ms": 16.84410240195575,
+        "p99_ms": 20.277912332894637
+      },
+      "training_seconds": 0.5455598330008797,
+      "model_path": "data/models_paysim/paysim_random_forest_1.0.0.joblib"
+    },
+    {
+      "name": "xgboost",
+      "type": "XGBClassifier",
+      "metrics": {
+        "accuracy": 0.9888764270494355,
+        "precision": 0.41255385820603213,
+        "recall": 0.9903620122237894,
+        "f1": 0.5824692382137425,
+        "roc_auc": 0.9994620207316474,
+        "pr_auc": 0.9607556887667105,
+        "confusion_matrix": [
+          [
+            532738,
+            5999
+          ],
+          [
+            41,
+            4213
+          ]
+        ],
+        "threshold": 0.5,
+        "false_positive_rate": 0.011135303496882524,
+        "false_negative_rate": 0.009637987776210626
+      },
+      "latency": {
+        "count": 100,
+        "mean_ms": 0.16331504986737855,
+        "std_ms": 0.02813425260631546,
+        "min_ms": 0.12937500287080184,
+        "max_ms": 0.34912500268546864,
+        "p50_ms": 0.15495849947910756,
+        "p90_ms": 0.1843078025558498,
+        "p95_ms": 0.21245834977889896,
+        "p99_ms": 0.26035467009933244
+      },
+      "training_seconds": 4.547321000005468,
+      "model_path": "data/models_paysim/paysim_xgboost_1.0.0.joblib"
+    },
+    {
+      "name": "lightgbm",
+      "type": "LGBMClassifier",
+      "metrics": {
+        "accuracy": 0.9953056312167237,
+        "precision": 0.6291079812206573,
+        "recall": 0.9764927127409497,
+        "f1": 0.765220595007829,
+        "roc_auc": 0.9996278397921307,
+        "pr_auc": 0.9692080261566435,
+        "confusion_matrix": [
+          [
+            536288,
+            2449
+          ],
+          [
+            100,
+            4154
+          ]
+        ],
+        "threshold": 0.5,
+        "false_positive_rate": 0.004545817346868695,
+        "false_negative_rate": 0.023507287259050307
+      },
+      "latency": {
+        "count": 100,
+        "mean_ms": 0.24090959966997616,
+        "std_ms": 0.05068157560277599,
+        "min_ms": 0.19624999549705535,
+        "max_ms": 0.543041001947131,
+        "p50_ms": 0.2248539967695251,
+        "p90_ms": 0.2818124994519167,
+        "p95_ms": 0.35451665062282695,
+        "p99_ms": 0.39515974960522804
+      },
+      "training_seconds": 1.8487744579979335,
+      "model_path": "data/models_paysim/paysim_lightgbm_1.0.0.joblib"
+    }
+  ],
+  "summary": {
+    "best_roc_auc": 0.9996278397921307,
+    "best_pr_auc": 0.9692080261566435,
+    "best_f1": 0.765220595007829,
+    "best_model_roc_auc": "lightgbm",
+    "best_model_pr_auc": "lightgbm",
+    "best_model_f1": "lightgbm",
+    "fastest_model": "logistic_regression"
+  }
+}
